@@ -1,0 +1,248 @@
+---
+title: "Lab 1: Exploring Canada's Labour Market with R"
+subtitle: "STATS 2DA3-style lab: An Introduction to Data Science Methods"
+author: "Dr. Krish Sabapathy"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    df_print: paged
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 4.5)
+```
+
+## Overview
+
+In this lab you will work through a complete, small data science workflow in R using real Canadian data: **import → inspect → tidy → summarise → visualise → predict**. The data come from the Statistics Canada **Labour Force Survey** (Table 14-10-0287-01), the source of Canada's official monthly unemployment rate.
+
+**Time:** about 2 hours  **Format:** individual work, submit a knitted HTML file
+
+### Learning outcomes
+
+By the end of this lab you will be able to:
+
+1. Import an official dataset directly into R and inspect its structure.
+2. Use `dplyr` verbs (`filter`, `select`, `mutate`, `group_by`, `summarise`) to turn raw data into an analysis-ready table.
+3. Build clear, labelled time-series plots with `ggplot2`.
+4. Explain the idea of prediction by fitting a simple model on past data and checking it on later data.
+5. Communicate findings in short written answers inside a reproducible R Markdown report.
+
+### Before you start
+
+Install the packages once (in the Console, not in this file):
+
+```r
+install.packages(c("tidyverse", "cansim"))
+```
+
+```{r packages}
+library(tidyverse)   # dplyr, ggplot2, tidyr and friends
+library(cansim)      # downloads Statistics Canada tables
+```
+
+---
+
+## Part 1 — Import and inspect
+
+`get_cansim()` downloads a whole Statistics Canada table by its number. The first download can take a minute; after that it is cached.
+
+```{r import}
+lfs_raw <- get_cansim("14-10-0287-01")
+```
+
+Always look at data before you use it.
+
+```{r inspect}
+dim(lfs_raw)
+glimpse(lfs_raw)
+```
+
+The table is in **long format**: one row per combination of month, place, characteristic, gender, age group and data type. Let's see what values the key columns take.
+
+```{r categories}
+# Statistics Canada has used "Sex" in older releases and "Gender" in newer ones
+gender_col <- intersect(c("Gender", "Sex"), names(lfs_raw))[1]
+
+lfs_raw |> distinct(`Labour force characteristics`) |> head(12)
+lfs_raw |> distinct(GEO)
+lfs_raw |> distinct(.data[[gender_col]])
+lfs_raw |> distinct(`Age group`)
+```
+
+> **Question 1.** How many rows and columns does the table have? Name two columns you will need to filter on before you can plot an unemployment rate, and explain why.
+
+---
+
+## Part 2 — Tidy: build an analysis table
+
+We want the **seasonally adjusted unemployment rate** (an estimate, not a standard error) for everyone, by province, from 2006 onward.
+
+```{r tidy}
+unemp <- lfs_raw |>
+  filter(
+    `Labour force characteristics` == "Unemployment rate",
+    .data[[gender_col]] %in% c("Total - Gender", "Both sexes"),
+    str_detect(`Data type`, "Seasonally adjusted"),
+    if ("Statistics" %in% names(lfs_raw)) Statistics == "Estimate" else TRUE
+  ) |>
+  mutate(date = as.Date(paste0(REF_DATE, "-01"))) |>
+  filter(date >= as.Date("2006-01-01")) |>
+  select(date, geo = GEO, age = `Age group`, rate = VALUE)
+
+glimpse(unemp)
+```
+
+> **Question 2.** In your own words, what does each condition inside `filter()` do? What would go wrong in a plot if you left out the `Data type` condition?
+
+---
+
+## Part 3 — Summarise
+
+**National picture.** Average unemployment rate per year for Canada, people aged 15 and over:
+
+```{r annual}
+canada_annual <- unemp |>
+  filter(geo == "Canada", age == "15 years and over") |>
+  group_by(year = as.integer(format(date, "%Y"))) |>
+  summarise(mean_rate = mean(rate), max_rate = max(rate), .groups = "drop")
+
+canada_annual
+```
+
+**Provincial picture.** Average rate by province over the whole period, highest first:
+
+```{r provinces}
+province_summary <- unemp |>
+  filter(geo != "Canada", age == "15 years and over") |>
+  group_by(geo) |>
+  summarise(mean_rate = mean(rate), sd_rate = sd(rate), .groups = "drop") |>
+  arrange(desc(mean_rate))
+
+province_summary
+```
+
+> **Question 3.** Which year had the highest average unemployment rate, and what was happening in Canada that year? Which province has the highest average rate and which the lowest? Is the gap large or small compared with the national ups and downs?
+
+---
+
+## Part 4 — Visualise
+
+**Plot 1: the national trend.**
+
+```{r plot-national}
+unemp |>
+  filter(geo == "Canada", age == "15 years and over") |>
+  ggplot(aes(date, rate)) +
+  geom_line(colour = "steelblue", linewidth = 0.8) +
+  labs(title = "Canada's unemployment rate, seasonally adjusted",
+       subtitle = "People aged 15 and over",
+       x = NULL, y = "Unemployment rate (%)",
+       caption = "Source: Statistics Canada, Table 14-10-0287-01") +
+  theme_minimal()
+```
+
+**Plot 2: youth compared with core working-age adults.**
+
+```{r plot-age}
+unemp |>
+  filter(geo == "Canada", age %in% c("15 to 24 years", "25 to 54 years")) |>
+  ggplot(aes(date, rate, colour = age)) +
+  geom_line(linewidth = 0.8) +
+  labs(title = "Youth unemployment runs well above the core working-age rate",
+       x = NULL, y = "Unemployment rate (%)", colour = "Age group",
+       caption = "Source: Statistics Canada, Table 14-10-0287-01") +
+  theme_minimal() +
+  theme(legend.position = "top")
+```
+
+**Plot 3: every province on its own panel.**
+
+```{r plot-provinces, fig.height = 6}
+unemp |>
+  filter(geo != "Canada", age == "15 years and over") |>
+  ggplot(aes(date, rate)) +
+  geom_line(colour = "grey30") +
+  facet_wrap(~ geo, ncol = 4) +
+  labs(title = "Unemployment rate by province",
+       x = NULL, y = "Unemployment rate (%)",
+       caption = "Source: Statistics Canada, Table 14-10-0287-01") +
+  theme_minimal(base_size = 9)
+```
+
+> **Question 4.** Give each plot a one-sentence takeaway. In Plot 2, roughly how many times larger is the youth rate than the 25 to 54 rate? Does that ratio look stable over time?
+>
+> **Question 5.** Change Plot 3 to show only the four Atlantic provinces and Ontario, on one panel with a different colour for each province. Which design is easier to read, and why?
+
+---
+
+## Part 5 — The idea of prediction
+
+Can last month's rate predict this month's? We fit a simple model on **past data only** and test it on **later data the model never saw**. Using a time-based split matters: a random split would let the model "see the future".
+
+```{r predict-data}
+canada <- unemp |>
+  filter(geo == "Canada", age == "15 years and over") |>
+  arrange(date) |>
+  mutate(rate_last_month = lag(rate)) |>
+  drop_na(rate_last_month)
+
+train <- canada |> filter(date <  as.Date("2022-01-01"))
+test  <- canada |> filter(date >= as.Date("2022-01-01"))
+
+c(train_months = nrow(train), test_months = nrow(test))
+```
+
+```{r predict-fit}
+model <- lm(rate ~ rate_last_month, data = train)
+summary(model)$coefficients
+
+test <- test |>
+  mutate(predicted = predict(model, newdata = test),
+         error = rate - predicted)
+
+# Baseline: simply predict that this month equals last month
+rmse <- function(e) sqrt(mean(e^2))
+tibble(
+  method = c("Linear model", "Naive: same as last month"),
+  RMSE   = c(rmse(test$error), rmse(test$rate - test$rate_last_month))
+)
+```
+
+```{r predict-plot}
+test |>
+  select(date, Actual = rate, Predicted = predicted) |>
+  pivot_longer(-date, names_to = "series", values_to = "rate") |>
+  ggplot(aes(date, rate, colour = series)) +
+  geom_line(linewidth = 0.8) +
+  labs(title = "One-month-ahead predictions on the test period",
+       x = NULL, y = "Unemployment rate (%)", colour = NULL) +
+  theme_minimal() +
+  theme(legend.position = "top")
+```
+
+> **Question 6.** Interpret the slope of the model. Does the linear model beat the naive baseline on the test period? Why is it important to compare a model against a simple baseline?
+>
+> **Question 7.** Why would 2020 be a difficult year for this kind of model? What might you change about the training period, and what are the risks of that choice?
+
+---
+
+## Submission
+
+Knit this file to HTML (**Knit** button, or `rmarkdown::render("lab-01-labour-force-data.Rmd")`) and submit the HTML file. Answer every question in full sentences directly below it.
+
+### Marking rubric (20 marks)
+
+| Criterion | Excellent | Satisfactory | Needs work |
+|---|---|---|---|
+| **Reproducibility** (4) | Knits without errors; code runs top to bottom | Knits with minor manual fixes | Does not knit |
+| **Data wrangling** (4) | Correct filters, clear explanation of each step (Q1–Q2) | Correct result, thin explanation | Wrong subset of the data |
+| **Summaries** (3) | Correct tables, accurate interpretation in context (Q3) | Correct tables, little interpretation | Errors in tables |
+| **Visualisation** (5) | Q5 plot correct, labelled, with a sourced caption; clear takeaways (Q4) | Plot works but labels or takeaways weak | Plot missing or misleading |
+| **Prediction** (4) | Correct interpretation of slope, baseline and time split (Q6–Q7) | Partly correct | Missing or incorrect |
+
+---
+
+*Teaching material by Dr. Krish Sabapathy. Data: Statistics Canada, Labour Force Survey, Table 14-10-0287-01, reproduced and distributed on an "as is" basis with the permission of Statistics Canada (Statistics Canada Open Licence).*
