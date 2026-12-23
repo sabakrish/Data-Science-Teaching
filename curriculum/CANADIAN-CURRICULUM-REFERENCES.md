@@ -5,8 +5,9 @@ This portfolio uses public curriculum descriptions as **topic-level references**
 ## 1. McMaster University — Statistics course listings
 Published description of STATS 2DA3 includes the R ecosystem, data handling, programming, model building, visualization, predictive modelling, bootstrap/cross-validation, k-nearest-neighbour regression and k-means. The published description of STATS 3DA3 lists classification, clustering, decision trees, random forests, bagging, boosting, Ridge/LASSO, generalized additive models, PCA/SVD, multiple hypothesis testing, sensitivity/specificity, cross-validation, bootstrap and scientific communication.
 
-- Official calendar PDF: https://registrar.mcmaster.ca/wp-content/uploads/2025/06/ug-calendar-covers-web.pdf
+- Official calendar PDF: https://registrar.mcmaster.ca/wp-content/uploads/2025/06/ug-calendar-covers-web.pdf (accessed December 2026)
 
+  
 ## 2. University of Toronto — Statistical Models for Data Science (STA272H1)
 The official calendar description includes question formulation, data collection and cleaning, visualization, statistical inference, predictive modelling, regression, classification, neural networks, clustering, measurement error and prediction.
 
@@ -25,7 +26,9 @@ The official calendar entry covers supervised methods (regression, classificatio
 - ## 5. University of Waterloo — Data Science degree
 The program page identifies supporting areas including statistics, computer science, applied mathematics and combinatorics/optimization, and examples of upper-year courses such as Computational Statistics and Data Analysis, Optimization Models and Algorithms for Data Science, Scientific Machine Learning and a Data Science capstone.
 
-- Official program page: https://uwaterloo.ca/future-students/programs/data-science
+- Official program page: https://uwaterloo.ca/future-students/programs/data-science (accessed December 2026)
+
+- 
 
 ## How these sources are used
 - Topics explicitly listed in published descriptions inform the core coverage matrix.
