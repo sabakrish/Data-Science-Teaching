@@ -10,7 +10,7 @@ Published description of STATS 2DA3 includes the R ecosystem, data handling, pro
 ## 2. University of Toronto — Statistical Models for Data Science (STA272H1)
 The official calendar description includes question formulation, data collection and cleaning, visualization, statistical inference, predictive modelling, regression, classification, neural networks, clustering, measurement error and prediction.
 
-- Official academic calendar: https://artsci.calendar.utoronto.ca/course/sta272h1
+- Official academic calendar: https://artsci.calendar.utoronto.ca/course/sta272h1 (accessed December 2026)
 
 ## 3. University of Toronto — Data Science I (JSC270H1)
 The official calendar describes data exploration and preparation, visualization and presentation, computing with data, professional communication, ethics, and integrated workflows/case studies.
