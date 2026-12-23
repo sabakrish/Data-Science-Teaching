@@ -1,6 +1,6 @@
 # Data Science Teaching Portfolio — Dr. Krish Sabapathy
 
-University mathematics and computing educator with 20+ years of teaching, including classes of about 450 students, now teaching data science. PhD in Computing; Data Science & AI Specialist Advanced Diploma with Honours. This portfolio holds my own course designs, labs and assessments for undergraduate data science, built on Canadian open data.
+University mathematics and computing educator with 25+ years of teaching, including classes of about 450 students, now teaching data science. PhD in Computing; Data Science & AI Specialist Advanced Diploma with Honours. This portfolio holds my own course designs, labs and assessments for undergraduate data science, built on Canadian open data.
 💼 [LinkedIn](https://linkedin.com/in/krish-sabapathy) · ✉️ krishnasaba2018@gmail.com
 
 ---
@@ -10,11 +10,12 @@ University mathematics and computing educator with 20+ years of teaching, includ
 | Course | What's ready to view |
 |---|---|
 | **An Introduction to Data Science Methods** (STATS 2DA3-style, R) | [Lab 1: Exploring Canada's labour market with R](courses/STATS-2DA3/lab-01-labour-force-data/) — import, tidy, visualise and predict with Statistics Canada data, with questions and a marking rubric |
-| **Data Science Methods** (STATS 3DA3-style) | [Couse outline](courses/) · [Syllabus](syllabi/) |
+| **Data Science Methods** (STATS 3DA3-style) | [Course outline](courses/) · [Syllabus](syllabi/) |
 | **Introduction to Data Science Theory** (STATS 3DS3-style) | [Course outline](courses/) · [Syllabus](syllabi/) |
 
 **Applied projects used as teaching case studies**
 
+- [Student performance analysis](projects/01-student-performance-analysis/notebooks/Student_Performance_Analysis.ipynb): regression and pass/fail classification on synthetic teaching data, with baselines, cross-validation and student tasks.
 - [Canadian unemployment analysis and forecasting](https://nbviewer.org/github/sabakrish/canada-unemployment-analysis/blob/main/canada_unemployment_analysis.ipynb): regression and classification on Labour Force Survey data, with a time-based train/test split.
 - [SmartRetail data pipeline and dashboard](https://github.com/sabakrish/smartretail-databricks-pipeline/blob/main/README.md): Databricks pipeline with 12 automated data-quality checks and a Power BI dashboard.
 
