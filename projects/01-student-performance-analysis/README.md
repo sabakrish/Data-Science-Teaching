@@ -10,8 +10,7 @@ Inspect a CSV; check missing values and ranges; visualize distributions and rela
 
 ## Files
 - `data/student_performance_synthetic.csv`
-- `notebooks/student_performance_analysis.ipynb`
-
+- `notebooks/Student_Performance_Analysis.ipynb`
 ## Student extensions
 1. Compare final scores by study-time category.
 2. Examine attendance and study time together.
