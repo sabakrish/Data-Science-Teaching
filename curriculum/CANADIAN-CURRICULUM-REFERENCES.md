@@ -16,9 +16,9 @@ The official calendar description includes question formulation, data collection
 ## 3. University of Toronto — Data Science I (JSC270H1)
 The official calendar describes data exploration and preparation, visualization and presentation, computing with data, professional communication, ethics, and integrated workflows/case studies.
 
-- Official academic calendar: https://artsci.calendar.utoronto.ca/course/jsc270h1
+- Official academic calendar: https://artsci.calendar.utoronto.ca/course/jsc270h1 (accessed December 2026)
 
-## 4. University of British Columbia (Okanagan) — DATA_O 311: Machine Learning
+ ## 4. University of British Columbia (Okanagan) — DATA_O 311: Machine Learning
 The official calendar entry covers supervised methods (regression, classification and tree-based models), unsupervised learning, resampling, model selection and validation, dimension reduction and matrix properties.
 
 - Official academic calendar: https://okanagan.calendar.ubc.ca/course-descriptions/subject/datao (accessed December 2026)
