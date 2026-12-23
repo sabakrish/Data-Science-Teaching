@@ -17,10 +17,10 @@ The official calendar describes data exploration and preparation, visualization 
 
 - Official academic calendar: https://artsci.calendar.utoronto.ca/course/jsc270h1
 
-## 4. University of British Columbia — DATA 311: Machine Learning
-The published syllabus describes regression, classification, resampling, model selection and validation, matrix properties, dimension reduction, tree methods and unsupervised learning. It also lists cross-validation, Ridge/LASSO, bagging/boosting, PCA and k-means.
+## 4. University of British Columbia (Okanagan) — DATA_O 311: Machine Learning
+The official calendar entry covers supervised methods (regression, classification and tree-based models), unsupervised learning, resampling, model selection and validation, dimension reduction and matrix properties.
 
-- Course syllabus:  https://okanagan.calendar.ubc.ca/course-descriptions/subject/datao
+- Official academic calendar: https://okanagan.calendar.ubc.ca/course-descriptions/subject/datao (accessed December 2026)
 
 - ## 5. University of Waterloo — Data Science degree
 The program page identifies supporting areas including statistics, computer science, applied mathematics and combinatorics/optimization, and examples of upper-year courses such as Computational Statistics and Data Analysis, Optimization Models and Algorithms for Data Science, Scientific Machine Learning and a Data Science capstone.
