@@ -1,8 +1,7 @@
 # Data Science Teaching Portfolio — Dr. Krish Sabapathy
 
 University mathematics and computing educator with 20+ years of teaching, including classes of about 450 students, now teaching data science. PhD in Computing; Data Science & AI Specialist Advanced Diploma with Honours. This portfolio holds my own course designs, labs and assessments for undergraduate data science, built on Canadian open data.
-
-📄 [CV](link-to-your-CV.pdf) · 💼 [LinkedIn](https://linkedin.com/in/krish-sabapathy) · ✉️ krishnasaba2018@gmail.com
+💼 [LinkedIn](https://linkedin.com/in/krish-sabapathy) · ✉️ krishnasaba2018@gmail.com
 
 ---
 
@@ -11,8 +10,8 @@ University mathematics and computing educator with 20+ years of teaching, includ
 | Course | What's ready to view |
 |---|---|
 | **An Introduction to Data Science Methods** (STATS 2DA3-style, R) | [Lab 1: Exploring Canada's labour market with R](courses/STATS-2DA3/lab-01-labour-force-data/) — import, tidy, visualise and predict with Statistics Canada data, with questions and a marking rubric |
-| **Data Science Methods** (STATS 3DA3-style) | [Sample lab](courses/) · [Syllabus](syllabi/) |
-| **Introduction to Data Science Theory** (STATS 3DS3-style) | [Sample lecture notes](courses/) · [Syllabus](syllabi/) |
+| **Data Science Methods** (STATS 3DA3-style) | [Couse outline](courses/) · [Syllabus](syllabi/) |
+| **Introduction to Data Science Theory** (STATS 3DS3-style) | [Course outline](courses/) · [Syllabus](syllabi/) |
 
 **Applied projects used as teaching case studies**
 
@@ -51,5 +50,5 @@ University mathematics and computing educator with 20+ years of teaching, includ
 Full assignment solutions are available to instructors on request.
 
 ---
-
+**Sources:** Topic coverage was informed by published Canadian course descriptions, listed in [Curriculum References](curriculum/CANADIAN-CURRICULUM-REFERENCES.md).
 *All materials are my own work and are not institutional coursework. Course codes such as STATS 2DA3 indicate the McMaster course each design is aligned with. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Statistics Canada data are used under the Statistics Canada Open Licence.*
