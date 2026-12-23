@@ -35,7 +35,7 @@ University mathematics and computing educator with 25+ years of teaching, includ
 
 | Folder | Contents |
 |---|---|
-| [`courses/`](courses/) | Labs, lecture notes and worked examples, organised by course |
+| [`courses/`](courses/) | Labs and course outlines, organised by course |
 | [`syllabi/`](syllabi/) | Sample course outlines with weekly schedules and assessment weights |
 | [`assignments/`](assignments/) | Assignments and project briefs |
 | [`assessment/rubrics/`](assessment/rubrics/) | Marking rubrics |
