@@ -20,9 +20,9 @@ The official calendar describes data exploration and preparation, visualization 
 ## 4. University of British Columbia — DATA 311: Machine Learning
 The published syllabus describes regression, classification, resampling, model selection and validation, matrix properties, dimension reduction, tree methods and unsupervised learning. It also lists cross-validation, Ridge/LASSO, bagging/boosting, PCA and k-means.
 
-- Course syllabus: https://irene.vrbik.ok.ubc.ca/quarto/machine-learning/syllabus.html
+- Course syllabus:  https://okanagan.calendar.ubc.ca/course-descriptions/subject/datao
 
-## 5. University of Waterloo — Data Science degree
+- ## 5. University of Waterloo — Data Science degree
 The program page identifies supporting areas including statistics, computer science, applied mathematics and combinatorics/optimization, and examples of upper-year courses such as Computational Statistics and Data Analysis, Optimization Models and Algorithms for Data Science, Scientific Machine Learning and a Data Science capstone.
 
 - Official program page: https://uwaterloo.ca/future-students/programs/data-science
